@@ -196,4 +196,3 @@ This project was developed for educational and academic purposes.
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star!
