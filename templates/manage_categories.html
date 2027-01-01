@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Categories | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <div class="admin-heading">
+        <span class="section-tag">CATEGORY MANAGEMENT</span>
+        <h1>Manage Food Categories</h1>
+        <p>Organize and manage your food collections.</p>
+    </div>
+
+    <!-- CATEGORY STATISTICS -->
+
+    <div class="food-stats-grid">
+
+        <div class="food-stat-card">
+            <h3>Total Categories</h3>
+            <h2>{{ total_categories }}</h2>
+        </div>
+
+    </div>
+
+    <!-- CATEGORY ACTION -->
+
+    <div class="category-management-actions">
+        <a href="{{ url_for('add_category') }}"
+           class="add-category-btn">
+            + Add New Category
+        </a>
+    </div>
+
+    <!-- CATEGORY COLLECTION -->
+
+    <div class="admin-food-grid">
+
+        {% for category in categories %}
+
+        <div class="admin-food-card">
+
+            <img
+                src="{{ url_for('static', filename='images/' ~ category.image) }}"
+                alt="{{ category.name }}"
+                class="admin-food-card-image"
+            >
+
+            <div class="admin-food-card-content">
+
+                <h3>{{ category.name }}</h3>
+
+                <p>
+                    {{ category.description or "No description available." }}
+                </p>
+
+                <p>
+                    <strong>Food Items:</strong>
+                    {{ category.foods|length }}
+                </p>
+
+                <a href="{{ url_for('edit_category', category_id=category.id) }}"
+                class="edit-food-btn">
+                    Edit Category
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-category-message">
+            <h3>No Categories Found</h3>
+            <p>Add your first food category.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Food | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="add-food-premium-section">
+
+    <div class="add-food-glow glow-one"></div>
+    <div class="add-food-glow glow-two"></div>
+
+    <div class="add-food-premium-container">
+
+        <!-- HEADER -->
+
+        <div class="add-food-premium-heading">
+
+            <span class="add-food-premium-tag">
+                <span class="heading-dot"></span>
+                FOOD MANAGEMENT
+            </span>
+
+            <h1>Add New <span>Food Item</span></h1>
+
+            <p>
+                Bring something delicious to your Foodie menu.
+                Fill in the details below.
+            </p>
+
+        </div>
+
+        <!-- FORM CARD -->
+
+        <div class="add-food-glass-card">
+
+            <div class="add-food-card-top">
+
+                <div class="add-food-icon">
+                    <span>✦</span>
+                </div>
+
+                <div>
+                    <h2>Food Information</h2>
+                    <p>Enter your new menu item details.</p>
+                </div>
+
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="add-food-alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST"
+                  action="{{ url_for('add_food') }}">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <!-- FOOD NAME -->
+
+                <div class="add-food-form-group">
+
+                    <label for="food-name">
+                        Food Name <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="food-name"
+                        name="name"
+                        placeholder="Enter food name"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+                <!-- DESCRIPTION -->
+
+                <div class="add-food-form-group">
+
+                    <label for="food-description">
+                        Food Description
+                    </label>
+
+                    <textarea
+                        id="food-description"
+                        name="description"
+                        placeholder="Describe your delicious food item..."
+                        rows="4"
+                    ></textarea>
+
+                </div>
+
+                <!-- PRICE AND CATEGORY -->
+
+                <div class="add-food-form-row">
+
+                    <div class="add-food-form-group">
+
+                        <label for="food-price">
+                            Food Price (₹) <span>*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="food-price"
+                            name="price"
+                            placeholder="Enter price"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="add-food-form-group">
+
+                        <label for="food-category">
+                            Select Category <span>*</span>
+                        </label>
+
+                        <select
+                            id="food-category"
+                            name="category_id"
+                            required
+                        >
+
+                            <option value="">
+                                Choose Category
+                            </option>
+
+                            {% for category in categories %}
+
+                                <option value="{{ category.id }}">
+                                    {{ category.name }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- IMAGE PATH -->
+
+                <div class="add-food-form-group">
+
+                    <label for="food-image">
+                        Food Image Path
+                    </label>
+
+                    <input
+                        type="text"
+                        id="food-image"
+                        name="image"
+                        placeholder="Example: foods/pizza.jpg"
+                    >
+
+                    <small>
+                        Enter the image path inside your
+                        static/images/ folder.
+                    </small>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="add-food-submit-btn"
+                >
+
+                    <span>Add Food Item</span>
+                    <span class="submit-arrow">→</span>
+
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="add-food-back-link">
+
+                <span>←</span>
+                Back to Admin Dashboard
+
+            </a>
+
+        </div>
+
+        <div class="add-food-bottom-text">
+            FOODIE <span>•</span> CREATE SOMETHING DELICIOUS
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

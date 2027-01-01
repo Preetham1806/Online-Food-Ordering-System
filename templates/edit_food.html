@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Food | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="edit-food-section">
+
+    <div class="edit-food-container">
+
+        <div class="edit-food-heading">
+            <span class="section-tag">FOOD MANAGEMENT</span>
+            <h1>Edit Food Item</h1>
+            <p>Update your delicious food collection.</p>
+        </div>
+
+        <form method="POST" class="edit-food-form">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="edit-food-group">
+                <label>Food Name</label>
+                <input type="text" name="name"
+                       value="{{ food.name }}" required>
+            </div>
+
+            <div class="edit-food-group">
+                <label>Food Description</label>
+                <textarea name="description" rows="4">{{ food.description or "" }}</textarea>
+            </div>
+
+            <div class="edit-food-group">
+                <label>Food Price (₹)</label>
+                <input type="number" name="price"
+                       step="0.01" min="0.01"
+                       value="{{ food.price }}" required>
+            </div>
+
+            <div class="edit-food-group">
+                <label>Food Image Path</label>
+                <input type="text" name="image"
+                       value="{{ food.image or '' }}"
+                       placeholder="foods/pizza.jpg">
+            </div>
+
+            <div class="edit-food-group">
+                <label>Select Category</label>
+                <select name="category_id" required>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}"
+                        {% if category.id == food.category_id %}
+                        selected
+                        {% endif %}>
+                        {{ category.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="update-food-btn">
+                ✨ Update Food Item
+            </button>
+
+            <a href="{{ url_for('admin_foods') }}"
+               class="back-food-btn">
+                ← Back to All Foods
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

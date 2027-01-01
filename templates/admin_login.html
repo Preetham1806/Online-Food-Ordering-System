@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="auth-section modern-auth admin-login-page">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">Foodie<span>.</span></div>
+
+        <span class="auth-tag">ADMINISTRATION</span>
+
+        <h1>Admin Login</h1>
+        <p class="auth-description">
+            Welcome back! Manage your Foodie restaurant.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('admin_login') }}">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Admin Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter admin email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter admin password" required>
+
+            <button type="submit" class="auth-button">
+                Access Admin Panel →
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            <a href="{{ url_for('home') }}">← Back to Foodie Home</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Food Categories | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="categories-page">
+
+    <div class="section-heading">
+        <span class="section-tag">EXPLORE OUR MENU</span>
+        <h1>Food Categories</h1>
+        <p>Discover delicious food from your favourite categories.</p>
+    </div>
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        <a href="{{ url_for('category_foods', category_id=category.id) }}"
+   class="category-card">
+
+            {% if category.image %}
+                <img src="{{ url_for('static', filename='images/' + category.image) }}"
+                     alt="{{ category.name }}">
+            {% else %}
+                <div class="category-placeholder">
+                    🍽️
+                </div>
+            {% endif %}
+
+            <div class="category-info">
+                <h3>{{ category.name }}</h3>
+
+                <p>
+                    {{ category.description or "Explore delicious food items." }}
+                </p>
+            </div>
+
+        </a>
+
+        {% else %}
+
+        <p>No categories available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

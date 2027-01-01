@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}My Cart | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+
+    <div class="food-menu-heading">
+        <span class="section-tag">YOUR SELECTION</span>
+        <h1>My Shopping Cart</h1>
+        <p>Review your favourite food items.</p>
+    </div>
+
+    <div class="cart-container">
+
+        {% if cart_items %}
+
+            <form id="checkout-selection"
+                  method="GET"
+                  action="{{ url_for('checkout') }}">
+            </form>
+
+            {% for item in cart_items %}
+
+            <div class="cart-item">
+
+                <!-- SELECT FOOD -->
+                <div class="cart-select">
+                    <input
+                        type="checkbox"
+                        name="selected_items"
+                        value="{{ item.id }}"
+                        form="checkout-selection"
+                        aria-label="Select {{ item.food.name }}"
+                    >
+                </div>
+
+                <!-- FOOD IMAGE -->
+                <div class="cart-food-image">
+                    <img
+                        src="{{ url_for('static', filename='images/' + item.food.image) }}"
+                        alt="{{ item.food.name }}"
+                    >
+                </div>
+
+                <!-- FOOD DETAILS -->
+                <div class="cart-item-info">
+
+                    <h3>{{ item.food.name }}</h3>
+
+                    <p>
+                        Price: ₹{{ "%.2f"|format(item.food.price) }}
+                    </p>
+
+                    <div class="quantity-control">
+
+                        <form method="POST"
+                              action="{{ url_for('decrease_cart', cart_id=item.id) }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit"
+                                    class="quantity-btn">−</button>
+                        </form>
+
+                        <span class="quantity-number">
+                            {{ item.quantity }}
+                        </span>
+
+                        <form method="POST"
+                              action="{{ url_for('increase_cart', cart_id=item.id) }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit"
+                                    class="quantity-btn">+</button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <!-- ITEM TOTAL -->
+                <div class="cart-item-total">
+                    ₹{{ "%.2f"|format(item.food.price * item.quantity) }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <div class="cart-total">
+                <h2>
+                    Cart Total: ₹{{ "%.2f"|format(total_amount) }}
+                </h2>
+            </div>
+
+            <div class="checkout-action">
+                <button type="submit"
+                        form="checkout-selection"
+                        class="checkout-btn">
+                    Proceed to Checkout
+                </button>
+            </div>
+
+        {% else %}
+
+            <div class="empty-cart">
+                <h2>Your cart is empty!</h2>
+                <p>Add some delicious food to your cart.</p>
+
+                <a href="{{ url_for('home') }}#categories" class="btn-primary">
+                    Explore Food
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

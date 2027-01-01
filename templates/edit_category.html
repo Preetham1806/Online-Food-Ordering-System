@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Category | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="edit-food-section">
+
+    <div class="edit-food-container">
+
+        <div class="edit-food-heading">
+            <span class="section-tag">CATEGORY MANAGEMENT</span>
+            <h1>Edit Category</h1>
+            <p>Update your food category information.</p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('edit_category', category_id=category.id) }}">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <!-- CATEGORY NAME -->
+
+            <div class="edit-food-group">
+                <label>Category Name *</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ category.name }}"
+                    placeholder="Enter category name"
+                    required
+                >
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="edit-food-group">
+                <label>Category Description</label>
+
+                <textarea
+                    name="description"
+                    rows="4"
+                    placeholder="Enter category description"
+                >{{ category.description or "" }}</textarea>
+            </div>
+
+            <!-- CATEGORY IMAGE -->
+
+            <div class="edit-food-group">
+                <label>Category Image Filename</label>
+
+                <input
+                    type="text"
+                    name="image"
+                    value="{{ category.image or '' }}"
+                    placeholder="Example: pizza.jpg"
+                >
+
+                <small>
+                    Enter an image filename available inside
+                    static/images/.
+                </small>
+            </div>
+
+            <!-- BUTTONS -->
+
+            <button type="submit" class="update-food-btn">
+                Update Category
+            </button>
+
+            <a href="{{ url_for('manage_categories') }}"
+               class="back-food-btn">
+                Back to Categories
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

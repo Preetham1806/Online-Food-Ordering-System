@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="food-menu-page">
+
+    <div class="food-menu-heading">
+        <span class="section-tag">EXPLORE OUR MENU</span>
+        <h1>{{ category.name }}</h1>
+        <p>{{ category.description or "Discover your favourite dishes." }}</p>
+    </div>
+
+    <div class="food-menu-grid">
+
+        {% for food in foods %}
+
+        <div class="food-menu-card">
+
+            <div class="food-menu-image">
+
+                {% if food.image %}
+
+                <img
+                    src="{{ url_for('static', filename='images/' + food.image) }}"
+                    alt="{{ food.name }}"
+                    loading="lazy"
+                >
+
+                {% else %}
+
+                <div class="food-placeholder">🍽️</div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="food-menu-info">
+
+                <h3>{{ food.name }}</h3>
+
+                <p>
+                    {{ food.description or "Freshly prepared and delicious." }}
+                </p>
+
+                <div class="food-menu-bottom">
+
+                    <span class="food-menu-price">
+                        ₹{{ "%.2f"|format(food.price) }}
+                    </span>
+
+                    <div class="food-card-actions">
+
+                        <!-- ADD TO CART -->
+                        <form
+                            action="{{ url_for('add_to_cart', food_id=food.id) }}"
+                            method="POST"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button type="submit" class="add-to-cart-btn">
+                                Add to Cart
+                            </button>
+                        </form>
+
+                        <!-- ORDER NOW -->
+                        <form
+                            action="{{ url_for('order_now', food_id=food.id) }}"
+                            method="POST"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button type="submit" class="order-now-btn">
+                                Order Now
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty-food-message">
+            No food items available in this category yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- BACK TO CATEGORIES -->
+
+    <div class="food-back-wrapper">
+
+        <a href="{{ url_for('categories') }}" class="food-back-link">
+            ← Back to Categories
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

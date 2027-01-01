@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Customers | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <div class="admin-heading">
+        <span class="section-tag">CUSTOMER MANAGEMENT</span>
+        <h1>Manage Customers</h1>
+        <p>View all registered Foodie customers.</p>
+    </div>
+
+    <div class="admin-stats">
+        <div class="admin-stat-card">
+            <h3>Total Customers</h3>
+            <h2>{{ customers|length }}</h2>
+        </div>
+    </div>
+
+    <div class="admin-orders-section">
+
+        <h2>Registered Customers</h2>
+
+        {% if customers %}
+
+            {% for customer in customers %}
+
+                <div class="admin-order-card">
+
+                    <h3>Customer #{{ customer.id }}</h3>
+
+                    <p>
+                        <strong>Name:</strong>
+                        {{ customer.name }}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        {{ customer.email }}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ customer.phone or "Not provided" }}
+                    </p>
+
+                    <p>
+                        <strong>Address:</strong>
+                        {{ customer.address or "Not provided" }}
+                    </p>
+
+                    <p>
+                        <strong>Registered:</strong>
+                        {{ customer.created_at.strftime("%d-%m-%Y") if customer.created_at else "Not available" }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="admin-order-card">
+                <p>No customers registered yet.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

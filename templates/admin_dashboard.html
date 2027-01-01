@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <!-- DASHBOARD HEADER -->
+    <div class="admin-heading">
+        <span class="section-tag">ADMIN PANEL</span>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ session.get("user_name") }}</p>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- DASHBOARD STATISTICS -->
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <h3>Total Orders</h3>
+            <h2>{{ total_orders }}</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Pending Orders</h3>
+            <h2>{{ pending_orders }}</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Delivered Orders</h3>
+            <h2>{{ delivered_orders }}</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Cancelled Orders</h3>
+            <h2>{{ cancelled_orders }}</h2>
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER ORDERS -->
+    <div class="admin-orders-section" id="orders">
+
+        <div class="admin-orders-heading">
+            <div>
+                <span class="section-tag">ORDER MANAGEMENT</span>
+                <h2>Customer Orders</h2>
+                <p>View and manage customer orders.</p>
+            </div>
+        </div>
+
+        {% if orders %}
+
+            <div class="admin-order-grid">
+
+                {% for order in orders %}
+
+                    <div class="admin-order-card">
+
+                        <div class="admin-order-header">
+                            <h3>Order #{{ order.id }}</h3>
+                            <span class="admin-order-badge">
+                                {{ order.status }}
+                            </span>
+                        </div>
+
+                        <div class="admin-order-details">
+
+                            <p>
+                                <strong>Customer:</strong>
+                                {{ order.user_id }}
+                            </p>
+
+                            <p>
+                                <strong>Delivery Address:</strong>
+                                {{ order.delivery_address }}
+                            </p>
+
+                            <p>
+                                <strong>Total Amount:</strong>
+                                ₹{{ "%.2f"|format(order.total_amount) }}
+                            </p>
+
+                            <p>
+                                <strong>Payment:</strong>
+                                {{ order.payment_status }}
+                            </p>
+
+                        </div>
+
+                        <!-- FOOD ITEMS -->
+                        <div class="admin-order-foods">
+
+                            <h4>Food Items</h4>
+
+                            {% for item in order.items %}
+
+                                <p>
+                                    {{ item.food_name }}
+                                    <span>× {{ item.quantity }}</span>
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- UPDATE STATUS -->
+                        {% if order.status not in ["Cancelled", "Delivered"] %}
+
+                            <form method="POST"
+                                  action="{{ url_for('update_order_status', order_id=order.id) }}"
+                                  class="update-status-form">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <label>Update Order Status</label>
+
+                                <select name="status" required>
+
+                                    <option value="Confirmed"
+                                        {% if order.status == "Confirmed" %}selected{% endif %}>
+                                        Confirmed
+                                    </option>
+
+                                    <option value="Preparing"
+                                        {% if order.status == "Preparing" %}selected{% endif %}>
+                                        Preparing
+                                    </option>
+
+                                    <option value="Out for Delivery"
+                                        {% if order.status == "Out for Delivery" %}selected{% endif %}>
+                                        Out for Delivery
+                                    </option>
+
+                                    <option value="Delivered"
+                                        {% if order.status == "Delivered" %}selected{% endif %}>
+                                        Delivered
+                                    </option>
+
+                                </select>
+
+                                <button type="submit" class="login-btn">
+                                    Update Status
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-orders">
+                <h3>No Customer Orders</h3>
+                <p>Customer orders will appear here.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

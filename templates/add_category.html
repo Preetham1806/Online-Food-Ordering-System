@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Category | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="edit-food-section">
+
+    <div class="edit-food-container">
+
+        <div class="edit-food-heading">
+            <span class="section-tag">CATEGORY MANAGEMENT</span>
+            <h1>Add New Category</h1>
+            <p>Create a new category for your food collection.</p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('add_category') }}">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <!-- CATEGORY NAME -->
+
+            <div class="edit-food-group">
+                <label>Category Name *</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter category name"
+                    required
+                >
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="edit-food-group">
+                <label>Category Description</label>
+
+                <textarea
+                    name="description"
+                    rows="4"
+                    placeholder="Enter category description"
+                ></textarea>
+            </div>
+
+            <!-- CATEGORY IMAGE -->
+
+            <div class="edit-food-group">
+                <label>Category Image Filename</label>
+
+                <input
+                    type="text"
+                    name="image"
+                    placeholder="Example: pizza.jpg"
+                >
+
+                <small>
+                    Enter an image filename available inside
+                    static/images/.
+                </small>
+            </div>
+
+            <!-- BUTTONS -->
+
+            <button type="submit" class="update-food-btn">
+                Add Category
+            </button>
+
+            <a href="{{ url_for('manage_categories') }}"
+               class="back-food-btn">
+                Back to Categories
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
